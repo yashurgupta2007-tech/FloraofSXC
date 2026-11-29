@@ -2426,3 +2426,64 @@ body[data-page="tree-detail"] #tree-content {
     display: none !important;
   }
 }
+
+.tree-skeleton-card {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 61, 36, 0.08);
+}
+
+.tree-skeleton-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.tree-skeleton-body {
+  padding: 20px;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e5ece5 25%, #f3f7f3 50%, #e5ece5 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+.skeleton-title {
+  height: 22px;
+  width: 75%;
+  margin-bottom: 14px;
+}
+
+.skeleton-subtitle {
+  height: 14px;
+  width: 60%;
+  margin-bottom: 20px;
+}
+
+.skeleton-tag {
+  height: 26px;
+  width: 110px;
+  margin-bottom: 24px;
+}
+
+.skeleton-link {
+  height: 16px;
+  width: 140px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+}

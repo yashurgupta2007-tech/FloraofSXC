@@ -28,8 +28,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
   const requestedZone = (params.get('zone') || '').toLowerCase();
 
-  grid.innerHTML =
-    '<div class="empty-state"><p>Loading the campus tree directory...</p></div>';
+  grid.innerHTML = Array.from({ length: 6 }, () => `
+    <article class="tree-skeleton-card">
+      <div class="tree-skeleton-image skeleton-shimmer"></div>
+
+      <div class="tree-skeleton-body">
+        <div class="skeleton-shimmer skeleton-title"></div>
+        <div class="skeleton-shimmer skeleton-subtitle"></div>
+        <div class="skeleton-shimmer skeleton-tag"></div>
+        <div class="skeleton-shimmer skeleton-link"></div>
+      </div>
+    </article>
+  `).join('');
 
   try {
 
